@@ -17,6 +17,13 @@ Al abrir la tapa, Plasma pide la contraseña como siempre.
 
 Se prende y se apaga desde la bandeja del sistema: tocás el ícono y usás el interruptor.
 
+| Activo | Apagado |
+|:---:|:---:|
+| ![Ícono con el modo activo: candado con raya roja](docs/icono-activo.png) | ![Ícono con el modo apagado: candado con "zz"](docs/icono-apagado.png) |
+| A la vista al lado del reloj | En la flechita (^) de la bandeja |
+
+Los íconos son del tema Breeze de KDE (LGPL) y se ven como en el tema oscuro.
+
 ## Requisitos
 
 - **KDE Plasma 6** con PowerDevil, la gestión de energía de KDE que viene con Plasma.
