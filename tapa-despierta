@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Modo "tapa despierta": al cerrar la tapa se bloquea la sesión y se apaga la
+# pantalla, pero la notebook NO se suspende (para que Claude Code siga trabajando).
+# Uso: tapa-despierta on | off | toggle | status
+set -euo pipefail
+
+RC=powerdevilrc
+PROFILES=(AC Battery LowBattery)
+LOCK_SCREEN=32        # PowerDevil: acción "Bloquear pantalla" al cerrar la tapa
+SCREEN_OFF_LOCKED=10  # segundos hasta apagar la pantalla una vez bloqueada
+
+status() {
+  [ "$(kreadconfig6 --file "$RC" --group AC --group SuspendAndShutdown --key LidAction)" = "$LOCK_SCREEN" ] \
+    && echo on || echo off
+}
+
+reload() {
+  # reparseConfiguration lee el archivo; refreshStatus recién aplica el perfil.
+  for m in reparseConfiguration refreshStatus; do
+    busctl --user call org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement \
+      org.kde.Solid.PowerManagement "$m"
+  done
+}
+
+on() {
+  for p in "${PROFILES[@]}"; do
+    kwriteconfig6 --file "$RC" --group "$p" --group SuspendAndShutdown --key LidAction "$LOCK_SCREEN"
+    kwriteconfig6 --file "$RC" --group "$p" --group SuspendAndShutdown --key AutoSuspendAction 0
+    kwriteconfig6 --file "$RC" --group "$p" --group Display --key TurnOffDisplayIdleTimeoutWhenLockedSec "$SCREEN_OFF_LOCKED"
+  done
+  reload
+}
+
+# Borra solo las claves que agrega "on": vuelven los valores de siempre.
+off() {
+  for p in "${PROFILES[@]}"; do
+    kwriteconfig6 --file "$RC" --group "$p" --group SuspendAndShutdown --key LidAction --delete
+    kwriteconfig6 --file "$RC" --group "$p" --group SuspendAndShutdown --key AutoSuspendAction --delete
+    kwriteconfig6 --file "$RC" --group "$p" --group Display --key TurnOffDisplayIdleTimeoutWhenLockedSec --delete
+  done
+  reload
+}
+
+case "${1:-status}" in
+  on) on ;;
+  off) off ;;
+  toggle) [ "$(status)" = on ] && off || on ;;
+  status) ;;
+  *) echo "uso: $0 on|off|toggle|status" >&2; exit 2 ;;
+esac
+status
