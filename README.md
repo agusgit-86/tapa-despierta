@@ -6,6 +6,8 @@ Al abrir la tapa, Plasma pide la contraseña como siempre.
 
 > Hecho con [Claude Code](https://claude.com/claude-code) 2.1.330 (Claude Opus 5.5).
 
+> **¿Usás GNOME?** Hay una versión experimental, todavía sin probar, en [`gnome/`](gnome/README.md). Esta página explica la versión para KDE.
+
 ## Qué hace
 
 | | Modo apagado (normal) | Modo activo |
@@ -32,7 +34,7 @@ Los íconos son del tema Breeze de KDE (LGPL) y se ven como en el tema oscuro.
 
 Probado en **Fedora 44 KDE Plasma Desktop** (Plasma 6.8, Wayland). Debería funcionar en cualquier distribución con Plasma 6 (Kubuntu, KDE neon, openSUSE, Arch, etc.), en Wayland o X11.
 
-**No funciona** en Plasma 5, GNOME, XFCE ni otros escritorios.
+**No funciona** en Plasma 5, XFCE ni otros escritorios. Para GNOME 45 o más nuevo está la [versión experimental](gnome/README.md).
 
 ## Instalar
 
